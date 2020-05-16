@@ -37,6 +37,6 @@ class ColonNewlineParser(Parser):
 ```
 
 * `name` - The name of the parser
-* `pattern` - Should be a regex matched against each line of a file, if the line does not match the `pattern` you should return `None`
+* `pattern` - Should be a regex matched against each line of a file, if the line does not match the `pattern` you should return `None`. The parent class `Parser` implements a few common regexes that can be reused e.g., `Parser.email_regex`.
 * `parse_line` - This function is called for each line in a file. It should parse the line and return `email`, `user`, `domain` and `password`, or `None` if the line is invalid. If the file is not newline delimited you can also overload the `parse_file` function (which calls `parse_line`).
  
