@@ -4,7 +4,9 @@
 
 ## Adding Parsers
 
-Additional or custom format parsers can quickly be added to the normalizer script. To create a new subclass of the `Parser` class. Sub-classes should have `name` (string), a `pattern` (regex), and implement a `parse_line` function that returns `email`, `user`, `domain`, and `password` (in order), or `None` if the given line is invalid. For example, say we want to parse the following format:
+Additional or custom format parsers can quickly be added to the normalizer script. To create a new subclass of the `Parser` class. Sub-classes should have `name` (string), a `pattern` (regex), and implement a `parse_line` function. 
+
+For example, say we want to parse the following format:
 
 ```
 johndoe@gmail.com:hunter2
@@ -34,3 +36,7 @@ class ColonNewlineParser(Parser):
             return email, user, domain, password
 ```
 
+* `name` - The name of the parser
+* `pattern` - Should be a regex matched against each line of a file, if the line does not match the `pattern` you should return `None`
+* `parse_line` - This function is called for each line in a file. It should parse the line and return `email`, `user`, `domain` and `password`, or `None` if the line is invalid.
+ 
