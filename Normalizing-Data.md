@@ -7,7 +7,7 @@ The normalizer script is responsible for parsing various formats and outputs a s
 Here is a basic example of recursively parsing a directory `./leaks` full of colon/newline delimited files and outputting the results (of all files) into `./leaks.json`:
 
 ```
-./normalizer.py --format colon-newline --recursive --target ./leaks/ --skip-suffix .zip --output ./leaks.json
+./normalizer.py --format colon-newline --recursive --target ./leaks/ --output ./leaks.json
 ```
 
 ## Adding Parsers
