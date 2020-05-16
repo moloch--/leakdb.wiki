@@ -39,4 +39,42 @@ class ColonNewlineParser(Parser):
 * `name` - The name of the parser
 * `pattern` - Should be a regex matched against each line of a file, if the line does not match the `pattern` you should return `None`. The parent class `Parser` implements a few common regexes that can be reused e.g., `Parser.email_regex`.
 * `parse_line` - This function is called for each line in a file. It should parse the line and return `email`, `user`, `domain` and `password`, or `None` if the line is invalid. If the file is not newline delimited you can also overload the `parse_file` function (which calls `parse_line`).
+
+Lastly add your new class to the `PARSERS` dictionary with the `name` as the key and the class itself as the value:
+
+```python3
+PARSERS = {
+    ColonNewlineParser.name: ColonNewlineParser,
+    SemicolonNewlineParser.name: SemicolonNewlineParser,
+    WhitespaceParser.name: WhitespaceParser,
+}
+```
+
+Your parser should now show up as a valid `--format`, which you can see using `--help`:
+
+```
+$ ./normalizer.py --help
+usage: normalizer.py [-h] --target [TARGETS [TARGETS ...]] [--output OUTPUT]
+                     --format {colon-newline,semicolon-newline,whitespace}
+                     [--append] [--recursive] [--skip-suffix SKIP_SUFFIX]
+                     [--skip-prefix SKIP_PREFIX]
+
+Normalizes leaked database files for use in BigQuery
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --target [TARGETS [TARGETS ...]], -t [TARGETS [TARGETS ...]]
+                        file or directory with leak file(s)
+  --output OUTPUT, -o OUTPUT
+                        output file with hooks (default: cwd)
+  --format {colon-newline,semicolon-newline,whitespace}, -f {colon-newline,semicolon-newline,whitespace}
+                        file format
+  --append, -a          append output file (default: false)
+  --recursive, -r       recursively scan directories (default: false)
+  --skip-suffix SKIP_SUFFIX, -s SKIP_SUFFIX
+                        skip files with a given suffix
+  --skip-prefix SKIP_PREFIX, -S SKIP_PREFIX
+                        skip files with a given prefix
+```
+
  
