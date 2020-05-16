@@ -4,7 +4,14 @@
 
 ## Adding Parsers
 
-Additional or custom parsers can quickly be added to the normalizer script.
+Additional or custom format parsers can quickly be added to the normalizer script. To create a new subclass of the `Parser` class. Sub-classes should have `name` (string), a `pattern` (regex), and implement a `parse_line` function that returns `email`, `user`, `domain`, and `password` (in order), or `None` if the given line is invalid. For example, say we want to parse the following format:
+
+```
+johndoe@gmail.com:hunter2
+janedoe@gmail.com:monkey3
+```
+
+As we can see the format is the email address and password separated with a colon `:` and delimited with a newline `\n`:
 
 #### Colon/Newline Parser
 
@@ -26,3 +33,4 @@ class ColonNewlineParser(Parser):
             user, domain = email.split('@')
             return email, user, domain, password
 ```
+
