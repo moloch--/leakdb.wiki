@@ -1,6 +1,6 @@
 ## Overview
 
-The normalizer script is responsible for parsing various formats and outputs a standard format (newline delimited JSON) that is used by the rest of the LeakDB tool set. This component is written in Python so that it can be quickly extended and modified to parser new formats.
+The normalizer script is responsible for parsing various formats and outputs a standard format (newline delimited JSON) that is used by the rest of the LeakDB tool set. This component is written in Python so that it can be quickly extended and modified to add new formats.
 
 #### Example
 
