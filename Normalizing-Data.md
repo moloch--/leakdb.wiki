@@ -1,6 +1,14 @@
 ## Overview
 
+The normalizer script is responsible for parsing various formats and outputs a standard format (newline delimited JSON) that is used by the rest of the LeakDB tool set. This component is written in Python so that it can be quickly extended and modified to parser new formats.
 
+#### Example
+
+Here is a basic example of recursively parsing a directory `./leaks` full of colon/newline delimited files and outputting the results (of all files) into `./leaks.json`:
+
+```
+./normalizer.py --format colon-newline --recursive --target ./leaks/ --skip-suffix .zip --output ./leaks.json
+```
 
 ## Adding Parsers
 
