@@ -10,7 +10,7 @@ Here is a basic example of recursively parsing a directory `./antipublic` full o
 ./normalizer.py --format colon-newline --recursive --target ./antipublic/ --output ./antipublic.json
 ```
 
-You can also use `--skip-prefix` and `--skil-suffix` to skip certain files (e.g., `.zip`) in the target directory.
+You can also use `--skip-prefix` and `--skip-suffix` to skip certain files (e.g., `.zip`) in the target directory.
 
 ## Adding Parsers
 
