@@ -10,6 +10,8 @@ Here is a basic example of recursively parsing a directory `./antipublic` full o
 ./normalizer.py --format colon-newline --recursive --target ./antipublic/ --output ./antipublic.json
 ```
 
+You can also use `--skip-prefix` and `--skil-suffix` to skip certain files (e.g., `.zip`) in the target directory.
+
 ## Adding Parsers
 
 Additional or custom format parsers can quickly be added to the normalizer script. To create a new subclass of the `Parser` class. Sub-classes should have `name` (string), a `pattern` (regex), and implement a `parse_line` function. 
