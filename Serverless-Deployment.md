@@ -31,4 +31,4 @@ SELECT COUNT(*) FROM leakdb_project.leakdb_dataset.leakdb_v1
 
 ### AWS Lambda & API Gateway
 
-Next we'll setup an AWS Lambda function and API Gateway to make the service accessible via JSON API/command line client.
+Next we'll setup an AWS Lambda function and API Gateway to make the service accessible via JSON API/command line client. To compile the Lambda function simply run `make lambda`, which should produce a `leakdb-lambda.zip` file in the `bin` directory.
