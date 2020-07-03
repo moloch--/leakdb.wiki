@@ -38,6 +38,7 @@ SELECT `password`, COUNT(`password`) AS `value_occurrence` FROM `leakdb_project.
     LIMIT    100;
 ```
 
+I may add additional APIs in the future to query this type of information, but for now you can manually run these types of queries and save the results via the GCP web UI.
 
 ### AWS Lambda & API Gateway
 
