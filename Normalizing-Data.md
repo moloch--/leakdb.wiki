@@ -1,5 +1,3 @@
-## Overview
-
 The normalizer script is responsible for parsing various formats and outputs a standard format (newline delimited JSON) that is used by the rest of the LeakDB tool set. For this step you can use the `leakdb-curator` program, or there is a compatible version written in Python, which can be quickly extended and modified to add new formats.
 
 #### Example
