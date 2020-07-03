@@ -24,41 +24,13 @@ drwxrwxr-x 7 moloch moloch 4.0K Jul  3 11:58 ../
 * `user.idx` - The user index of the `bloom.json`
 * `domain.idx` - The domain index of the `bloom.json`, not that by default this file is not generated since it takes a very long time to index domains due to the large number of collisions inherent in this type of data (e.g., lots of people use Gmail).
 
+### LeakDB API Server
 
-### Performance
-
-There are a lot of options that can affect the performance:
+You can provide remote access to the datasets using the `leakdb-server`:
 
 ```
-$ ./leakdb-curator --help
-Curate data sets for use with LeakDB
-
-Usage:
-  leakdb-curator [flags]
-  leakdb-curator [command]
-
-Available Commands:
-  bloom       Bloom filter
-  help        Help about any command
-  index       Index a target file
-  normalize   Normalize datasets
-  search      Search an index for an entry
-  sort        Sort an index file
-  version     Display version information
-
-Flags:
-  -f, --filter-hashes uint    number of bloom filter hash functions (default 14)
-  -L, --filter-load string    load existing bloom filter from saved file
-  -S, --filter-save string    save bloom filter to file when complete
-  -s, --filter-size uint      bloom filter size in GBs (default 8)
-  -h, --help                  help for leakdb-curator
-  -j, --json string           input file/directory of normalized json file(s)
-  -k, --keys strings          Specify keys for index (email, user, domain) (default [user,email])
-  -g, --max-goroutines uint   max number of goroutines (default 10000)
-  -m, --max-memory uint       max memory in MBs per worker (not exact!) (default 1024)
-  -o, --output string         output directory
-  -T, --temp string           directory for temp files (default: cwd)
-  -w, --workers uint          max number of workers (default 16)
-
-Use "leakdb-curator [command] --help" for more information about a command.
+$ ./leakdb-server --json bloomed.json --index-user ./user.idx --index-email ./email.idx
 ```
+
+See `leakdb-server --help` for more options, the server can be queried via the [JSON API](https://github.com/moloch--/leakdb/wiki/JSON-API) or with the `leakdb` command line client.
+
