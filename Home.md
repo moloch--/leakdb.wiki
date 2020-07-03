@@ -1,5 +1,3 @@
-## Getting Started
-
 ### Normalizing Data
 
 The first step is to normalize your data sets, details on how to do this can be found [here](https://github.com/moloch--/leakdb/wiki/Normalizing-Data). Be sure to keep all your normalized files in a single directory. This step is the same for both the serverless and server deployments.
