@@ -1,4 +1,4 @@
-Send a POST request to the endpoint with a JSON object body, the JSON object may contain the following attributes: `domain`, `user`, `email`. For example, to query for all records related to a given domain:
+Send a POST request to the Lambda or server API endpoint with a JSON object body, the JSON object may contain the following attributes: `domain`, `user`, `email`. For example, to query for all records related to a given domain:
 
 ```json
 {"domain": "gmail.com"}
