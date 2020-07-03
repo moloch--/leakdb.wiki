@@ -68,5 +68,5 @@ Next we need to add the API Gateway trigger, click the "+ Add Trigger" button th
 You should now be able to query the API using `curl` for example:
 
 ```
-curl <ENDPOINT URL> --header 'x-api-key: <API KEY>' --request POST --data '{ "domain": "gmail.com"}'
+curl <ENDPOINT URL> --header 'x-api-key: <API KEY>' --request POST --data '{"domain": "gmail.com"}'
 ```
