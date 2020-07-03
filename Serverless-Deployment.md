@@ -43,3 +43,26 @@ I may add additional APIs in the future to query this type of information, but f
 ### AWS Lambda & API Gateway
 
 Next we'll setup an AWS Lambda function and API Gateway to make the service accessible via JSON API/command line client. To compile the Lambda function simply run `make lambda`, which should produce a `leakdb-lambda.zip` file in the `bin` directory.
+
+I think the easiest way to set this up is to just use the AWS Web Console, maybe I'll get around to create a Terraform script or something in the future. Unfortunately for all of us the AWS Web Console is possibly the worst UI ever conceived by man, it's poor design and implementation continues to astound me on a day-to-day basis, but the horribly documented AWS APIs and CLIs aren't much better alternatives.
+
+#### Lambda Function
+
+1. Select the Lambda service, then "Create Function"
+1. Ensure "Author from Scratch" is selected, then enter a function name like `leakdb` and choose `go1.x` for the runtime. Under permissions you can just select "Create new role," or if you're already familiar with IAM you can select an existing role/etc. Once you're ready, click "Create Function"
+1. In the "Function Code" section on the far right click "Actions" then "Upload .zip" and upload the `leakdb-lambda.zip` file.
+1. Under "Basic Settings" I'd recommend 1024Mb of memory and setting a timeout of 30 seconds. The AWS API Gateway has a hard timeout limit of 30 seconds that cannot be adjusted, so increasing the timeout beyond 30 seconds won't have any effect.
+1. We need to create three environment variables:
+* `BIGQUERY_PROJECT_ID` - The name of your GCP project that contains LeakDB e.g., `leakdb_project`
+* `BIGQUERY_TABLE` - The BigQuery table that contains our dataset e.g., `leakdb_project.leakdb_dataset.leakdb_v1`
+* `BIGQUERY_CREDENTIALS` - API credentials for GCP, you can generate them [here](https://cloud.google.com/docs/authentication/getting-started). This value should be a JSON blob that contains a `private_key`, any newlines should be encoded as `\n`.
+
+#### API Gateway
+
+Next we need to add the API Gateway trigger, click the "+ Add Trigger" button then:
+
+1. From the drop down menu select "API Gateway"
+1. Choose "Create API" then "REST API" as an API Type, for authentication select "API Key" or "Open" if you're feeling reckless.
+1. Note the "API Endpoint" URL and the "API Key" value if you selected API Key as your authentication method.
+1. 
+
