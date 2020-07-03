@@ -17,7 +17,7 @@ The bloom filter provides a `--workers-bloom` (or simply `--workers` depending o
 
 ### Index Performance
 
-Similar to the bloom filter, the indexer provides a `--workers-index` (or simply `--workers` depending on sub-command) option to adjust the number of worker threads that run in parallel during the index processes. While the limiting factor again most likely your storage device, there are no locks required for the indexer so increasing the number of `--workers` is more likely, though not always, to increase performance. This again should only be done if your storage device is outrunning your CPU.
+Similar to the bloom filter, the indexer provides a `--workers-index` (or simply `--workers` depending on sub-command) option to adjust the number of worker threads that run in parallel during the index processes. While the limiting factor again will most likely be your storage device, there are no locks required for the indexer so increasing the number of `--workers` is more likely, though not always, to increase performance. This again should only be done if your storage device is outrunning your CPU.
 
 
 ### Sort Performance
