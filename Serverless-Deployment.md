@@ -65,4 +65,8 @@ Next we need to add the API Gateway trigger, click the "+ Add Trigger" button th
 1. Choose "Create API" then "REST API" as an API Type, for authentication select "API Key" or "Open" if you're feeling reckless.
 1. Note the "API Endpoint" URL and the "API Key" value if you selected API Key as your authentication method.
 
+You should now be able to query the API using `curl` for example:
 
+```
+curl <ENDPOINT URL> --header 'x-api-key: <API KEY>' --request POST --data '{ "domain": "gmail.com"}'
+```
