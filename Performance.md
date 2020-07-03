@@ -13,3 +13,8 @@ The false-positive rate can be adjusted using `--filter-size`, which controls th
 #### Execution Time
 
 The bloom filter provides a `--workers` option to adjust the number of worker threads that run in parallel during the bloom filter processes. However, the limiting factor is most likely your storage device not your CPU so increasing the number of workers is unlikely to yield better performance unless your storage device is out running your CPU. Additionally, increasing the number of workers also increases lock contention so there's a real chance that increasing this number my decrease execution time if you're not careful.
+
+
+### Index Performance
+
+Similar to the bloom filter, the indexer provides a `--workers` option to adjust the number of worker threads that run in parallel during the index processes. While the limiting factor again most likely your storage device, there are no locks required for the indexer so increasing the number of `--workers` is more likely, though not always, to increase performance. This again should only be done if your storage device is outrunning your CPU.
