@@ -18,3 +18,8 @@ The bloom filter provides a `--workers-bloom` (or simply `--workers` depending o
 ### Index Performance
 
 Similar to the bloom filter, the indexer provides a `--workers-index` (or simply `--workers` depending on sub-command) option to adjust the number of worker threads that run in parallel during the index processes. While the limiting factor again most likely your storage device, there are no locks required for the indexer so increasing the number of `--workers` is more likely, though not always, to increase performance. This again should only be done if your storage device is outrunning your CPU.
+
+
+### Sort Performance
+
+Sorting is likely to be the longest stage execution-time wise, and is typically the hardest to optimize for performance. However, there are some tweaks we can apply. The largest impact to performance will be adjusting the `--max-memory` flag, which is the amount of memory used by each sort worker (by default the number of CPU cores).
