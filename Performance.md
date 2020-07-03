@@ -8,7 +8,7 @@ There are two main performance metrics we're concerned with while using the bloo
 
 #### False-positive Rate
 
-The false-positive rate can be adjusted using `--filter-size`, which controls the size of the bloom filter in GBs and `--filter-hashes`, which controls the number of hash functions used by the filter. If you know the size of your dataset you can calculate these variables for a desired false-positive rate using a [bloom filter calculator](https://krisives.github.io/bloom-calculator/), but generally speaking the high these two numbers the lower the false positive rate.
+The false-positive rate can be adjusted using `--filter-size`, which controls the size of the bloom filter in GBs and `--filter-hashes`, which controls the number of hash functions used by the filter. If you know the size of your dataset you can calculate these variables for a desired false-positive rate using a [bloom filter calculator](https://krisives.github.io/bloom-calculator/), but generally speaking the higher these two numbers the lower the false positive rate. However, increasing these values too high for a given dataset may increase execution time.
 
 #### Execution Time
 
