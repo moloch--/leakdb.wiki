@@ -28,3 +28,7 @@ From here you should be able to manually query the datset, go to the BigQuery qu
 ```
 SELECT COUNT(*) FROM leakdb_project.leakdb_dataset.leakdb_v1
 ```
+
+### AWS Lambda & API Gateway
+
+Next we'll setup an AWS Lambda function and API Gateway to make the service accessible via JSON API/command line client.
