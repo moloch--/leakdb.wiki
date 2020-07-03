@@ -24,6 +24,13 @@ drwxrwxr-x 7 moloch moloch 4.0K Jul  3 11:58 ../
 * `user.idx` - The user index of the `bloom.json`
 * `domain.idx` - The domain index of the `bloom.json`, not that by default this file is not generated since it takes a very long time to index domains due to the large number of collisions inherent in this type of data (e.g., lots of people use Gmail).
 
+You can run local queries using the `leakdb-curator` program too:
+
+```
+$ ./leakdb-curator search --json bloomed.json --index email.idx --value jdoe@gmail.com
+```
+
+
 ### LeakDB API Server
 
 You can provide remote access to the datasets using the `leakdb-server`:
