@@ -23,3 +23,5 @@ Similar to the bloom filter, the indexer provides a `--workers-index` (or simply
 ### Sort Performance
 
 Sorting is likely to be the longest stage execution-time wise, and is typically the hardest to optimize for performance. However, there are some tweaks we can apply. The largest impact to performance will be adjusting the `--max-memory` flag, which is the amount of memory used by each sort worker (by default the number of CPU cores). However, increasing this value too much my result in out-of-memory errors if the program attempts to allocate more memory than your hardware can provide.
+
+LeakDB uses external quick sort to sort datasets larger than the amount of RAM your system has. This process works by splitting the dataset up into smaller "tapes" and sorting these tapes individually, then merging the sorted tapes to create a single sorted file. By increasing `--max-memory` you will be decreasing the number of tapes that need to be created and merged. However, it's important to note that quicksort's performance is affected by the data it is sorting. In datasets with a large number of identical values (such as a domain index) quicksort will perform poorly.
