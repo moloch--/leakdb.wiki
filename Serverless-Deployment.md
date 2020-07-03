@@ -19,8 +19,9 @@ Next we need to upload our `bloomed.json` to GCP Cloud Storage, you'll need to f
 gsutil cp ./bloomed.json gs://leakdb-storage/bloomed.json
 ```
 
+Next we'll create a BigQuery data set, in the this example I've create a BigQuery dataset called `leakdb`, you shouldn't need to adjust any of the default settings for the service unless you want to; additional details [here](https://cloud.google.com/bigquery/docs/datasets). 
 
-
+Within this dataset we'll create a new table, just click the "Create Table" option. For the table source select "Google Cloud Storage" then use the browse button to select the `bloomed.json` file we uploaded earlier (tip: you need to double click folders while browsing in this UI). Name the table whatever you want, but I like to version my tables so I'll name mine `leakdb_v1`. Once you've selected this file the File Format should automatically adjust itself to be JSONL. Next be sure you check the "Auto Detect" Schema option, this is very important. Then just select "Create table" and BigQuery should do it's magic. From here you should be able to manually query the datset!
 
 
 
