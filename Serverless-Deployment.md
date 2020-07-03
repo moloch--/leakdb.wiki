@@ -29,6 +29,16 @@ From here you should be able to manually query the datset, go to the BigQuery qu
 SELECT COUNT(*) FROM leakdb_project.leakdb_dataset.leakdb_v1
 ```
 
+Using the query editor we can also do analysis of the data that is not exposed in the LeakDB APIs. For example, if you wanted to create a wordlist of the 100 most common passwords in your dataset you can simply run the following query:
+
+```
+SELECT `password`, COUNT(`password`) AS `value_occurrence` FROM `leakdb_project.leakdb_dataset.leakdb_v1`
+    GROUP BY `password`
+    ORDER BY `value_occurrence` DESC
+    LIMIT    100;
+```
+
+
 ### AWS Lambda & API Gateway
 
 Next we'll setup an AWS Lambda function and API Gateway to make the service accessible via JSON API/command line client. To compile the Lambda function simply run `make lambda`, which should produce a `leakdb-lambda.zip` file in the `bin` directory.
