@@ -22,4 +22,4 @@ Similar to the bloom filter, the indexer provides a `--workers-index` (or simply
 
 ### Sort Performance
 
-Sorting is likely to be the longest stage execution-time wise, and is typically the hardest to optimize for performance. However, there are some tweaks we can apply. The largest impact to performance will be adjusting the `--max-memory` flag, which is the amount of memory used by each sort worker (by default the number of CPU cores).
+Sorting is likely to be the longest stage execution-time wise, and is typically the hardest to optimize for performance. However, there are some tweaks we can apply. The largest impact to performance will be adjusting the `--max-memory` flag, which is the amount of memory used by each sort worker (by default the number of CPU cores). However, increasing this value too much my result in out-of-memory errors if the program attempts to allocate more memory than your hardware can provide.
