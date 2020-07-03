@@ -32,9 +32,9 @@ SELECT COUNT(*) FROM leakdb_project.leakdb_dataset.leakdb_v1
 Using the query editor we can also do analysis of the data that is not exposed in the LeakDB APIs. For example, if you wanted to create a wordlist of the 100 most common passwords in your dataset you can simply run the following query:
 
 ```
-SELECT `password`, COUNT(`password`) AS `value_occurrence` FROM `leakdb_project.leakdb_dataset.leakdb_v1`
+SELECT `password`, COUNT(`password`) AS `occurrence` FROM `leakdb_project.leakdb_dataset.leakdb_v1`
     GROUP BY `password`
-    ORDER BY `value_occurrence` DESC
+    ORDER BY `occurrence` DESC
     LIMIT    100;
 ```
 
