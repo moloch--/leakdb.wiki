@@ -1,4 +1,4 @@
-### Curating Data Sets
+### Curating Datasets
 
 Before starting the curation process, ensure that you've normalized as much data as possible. See the [Normalize data](https://github.com/moloch--/leakdb/wiki/Normalizing-Data) page for details.
 
@@ -41,7 +41,7 @@ Available Commands:
   bloom       Bloom filter
   help        Help about any command
   index       Index a target file
-  normalize   Normalize data sets
+  normalize   Normalize datasets
   search      Search an index for an entry
   sort        Sort an index file
   version     Display version information
