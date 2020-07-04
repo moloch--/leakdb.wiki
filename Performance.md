@@ -18,7 +18,7 @@ The bloom filter provides a `--workers-bloom` (or simply `--workers` depending o
 
 I've create a [small gist](https://gist.github.com/moloch--/c8408978a3a2ead79dc6496f39e3cc8f) where you can benchmark the false-positive rate of various bloom filter configurations.
 
-| Size | Hashes | First Collision |
+| Size (MBs) | Hashes | First Collision |
 | ---- | ------ | --------------- |
 |4096|  1    |   38864
 |4096|  2    |   1898627
