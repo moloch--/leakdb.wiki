@@ -27,7 +27,7 @@ Here is a basic example of recursively parsing a directory `./antipublic` full o
 
 You can also use `--skip-prefix` and `--skip-suffix` to skip certain files (e.g., `.zip`) in the target directory.
 
-Once you've normalized all of your data, you'll typically want to feed all of the results into the `leakdb-curator`'s `bloom` command, see [deduplicating data](https://github.com/moloch--/leakdb/wiki/Deduplicating-Data). The deduplication process will also consolidate multiple JSON files into a single output file (at the same time as removing duplicates).
+Once you've normalized all of your data, you'll want to decide on a serverless or server deployment, see their respective pages for details.
 
 ## Adding Parsers (Python)
 
