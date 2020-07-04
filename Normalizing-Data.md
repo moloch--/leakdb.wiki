@@ -31,7 +31,7 @@ Once you've normalized all of your data, you'll typically want to feed all of th
 
 ## Adding Parsers (Python)
 
-Additional or custom format parsers can quickly be added to the normalizer script. To create a new subclass of the `Parser` class. Sub-classes should have `name` (string), a `pattern` (regex), and implement a `parse_line` function. 
+Additional or custom format parsers can quickly be added to the normalizer script. To start, create a new subclass of the `Parser` class. The sub-classes should have `name` (string), a `pattern` (regex), and implement a `parse_line()` function, which is called once per line in an input file if the line matches the `pattern` regex.
 
 For example, say we want to parse the following format:
 
