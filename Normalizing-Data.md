@@ -1,6 +1,15 @@
 The normalizer script is responsible for parsing various formats and outputs a standard format (newline delimited JSON) that is used by the rest of the LeakDB tool set. For this step you can use the `leakdb-curator` program, or there is a compatible version written in Python, which can be quickly extended and modified to add new formats.
 
-#### Example
+The normalized format is newline-delimited JSON or JSONL, or more simply one JSON object per-line:
+
+```
+{"email": "johndoe@example.com", "domain": "example.com", "password": "monkey123", "user": "johndoe"}
+{"email": "janedoe@example.com", "domain": "example.com", "password": "hunter2", "user": "janedoe"}
+```
+
+The `domain` and `user` are generally based on splitting the `email`, but a parser could specify alternate values if present in a leak.
+
+#### Python Script Example
 
 Here is a basic example of recursively parsing a directory `./antipublic` full of colon/newline delimited files and outputting the results (of all files) into `./antipublic.json`:
 
@@ -12,7 +21,7 @@ You can also use `--skip-prefix` and `--skip-suffix` to skip certain files (e.g.
 
 Once you've normalized all of your data, you'll typically want to feed all of the results into the `leakdb-curator`'s `bloom` command, see [deduplicating data](https://github.com/moloch--/leakdb/wiki/Deduplicating-Data). The deduplication process will also consolidate multiple JSON files into a single output file (at the same time as removing duplicates).
 
-## Adding Parsers
+## Adding Parsers (Python)
 
 Additional or custom format parsers can quickly be added to the normalizer script. To create a new subclass of the `Parser` class. Sub-classes should have `name` (string), a `pattern` (regex), and implement a `parse_line` function. 
 
