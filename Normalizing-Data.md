@@ -10,7 +10,7 @@ The `domain` and `user` are generally based on splitting the `email`, but a pars
 #### LeakDB Curator Example
 
 ```
-./leakdb-curator normalize --format colon-newline --target ./antipublic/ --recursive --output ./antipublic.json
+./leakdb-curator normalize --format colon-newline --recursive --target ./antipublic/ --output ./antipublic.json
 ```
 
 #### Python Script Example
