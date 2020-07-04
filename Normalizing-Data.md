@@ -1,4 +1,4 @@
-There are two options when normalizing data, you can use the `leakdb-curator` program or the `normalizer.py` Python script. Both normalizers are responsible for parsing various formats and outputs a standard format (newline delimited JSON) that is used by the rest of the LeakDB tool set. The normalized format is newline-delimited JSON or JSONL, or more simply one JSON object per-line:
+There are two options when normalizing data, you can use the `leakdb-curator` program or the `normalizer.py` Python script. Both normalizers are responsible for parsing various formats and outputs a standard format (newline delimited JSON) that is used by the rest of the LeakDB tool set. Generally when normalizing datasets the performance limiting factor will be your disk speed, so there shouldn't be a significant performance difference between using the Python and Go versions. The normalized format is newline-delimited JSON or JSONL, or more simply one JSON object per-line:
 
 ```
 {"email": "johndoe@example.com", "domain": "example.com", "password": "monkey123", "user": "johndoe"}
@@ -9,9 +9,13 @@ The `domain` and `user` are generally based on splitting the `email`, but a pars
 
 #### LeakDB Curator Example
 
+There is a normalizer built into the `leakdb-curator` program:
+
 ```
 ./leakdb-curator normalize --format colon-newline --recursive --target ./antipublic/ --output ./antipublic.json
 ```
+
+However, if you need to quickly add new formats it may be easier to extend the Python implementation.
 
 #### Python Script Example
 
