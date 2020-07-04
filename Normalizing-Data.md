@@ -1,6 +1,4 @@
-The normalizer script is responsible for parsing various formats and outputs a standard format (newline delimited JSON) that is used by the rest of the LeakDB tool set. For this step you can use the `leakdb-curator` program, or there is a compatible version written in Python, which can be quickly extended and modified to add new formats.
-
-The normalized format is newline-delimited JSON or JSONL, or more simply one JSON object per-line:
+There are two options when normalizing data, you can use the `leakdb-curator` program or the `normalizer.py` Python script. Both normalizers are responsible for parsing various formats and outputs a standard format (newline delimited JSON) that is used by the rest of the LeakDB tool set. The normalized format is newline-delimited JSON or JSONL, or more simply one JSON object per-line:
 
 ```
 {"email": "johndoe@example.com", "domain": "example.com", "password": "monkey123", "user": "johndoe"}
@@ -8,6 +6,12 @@ The normalized format is newline-delimited JSON or JSONL, or more simply one JSO
 ```
 
 The `domain` and `user` are generally based on splitting the `email`, but a parser could specify alternate values if present in a leak.
+
+#### LeakDB Curator Example
+
+```
+./leakdb-curator normalize --format colon-newline --target ./antipublic/ --recursive --output ./antipublic.json
+```
 
 #### Python Script Example
 
