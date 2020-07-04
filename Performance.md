@@ -20,7 +20,7 @@ The bloom filter provides a `--workers-bloom` (or simply `--workers` depending o
 
 #### Benchmark
 
-I've create a [small gist](https://gist.github.com/moloch--/c8408978a3a2ead79dc6496f39e3cc8f) where you can benchmark the false-positive rate of various bloom filter configurations.
+I've create a [small gist](https://gist.github.com/moloch--/c8408978a3a2ead79dc6496f39e3cc8f) where you can benchmark the false-positive rate of various bloom filter configurations. Note that what we're measuring here is the _first_ collision, if you're data set is a few billion and you only have a collision every few hundred million you may only have a handful of false positives out of billions, which is likely an acceptable rate given the huge boost eliminating duplicates provides.
 
 | Size (MBs) | Hashes | First Collision |
 | ---- | ------ | --------------- |
