@@ -42,6 +42,7 @@ I've create a [small gist](https://gist.github.com/moloch--/c8408978a3a2ead79dc6
 16384|  10    |  352747219
 16384|  11  |    354910523
 16384|  12|      382640039
+16384| 20  |    466046732
 
 ### Index Performance
 
