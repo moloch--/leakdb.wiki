@@ -1,5 +1,9 @@
 Performance is a complicated and nuanced topic, here are some considerations when tweaking LeakDB performance.
 
+* [Bloom Filter Performance](https://github.com/moloch--/leakdb/wiki/Performance#bloom-filter-performance)
+* [Index Performance](https://github.com/moloch--/leakdb/wiki/Performance#index-performance)
+* [Sort Performance](https://github.com/moloch--/leakdb/wiki/Performance#sort-performance)
+
 ### Bloom Filter Performance
 
 There are two main performance metrics we're concerned with while using the bloom filter:
