@@ -2,6 +2,8 @@
 
 Before starting the curation process, ensure that you've normalized as much data as possible. See the [Normalize data](https://github.com/moloch--/leakdb/wiki/Normalizing-Data) page for details.
 
+__Important:__ Be sure to read about the [performance aspects](https://github.com/moloch--/leakdb/wiki/Performance) before you begin.
+
 The curation process takes your normalized data sets then removes duplicates, computes indexes, and sorts the indexes so that they can be searched efficiently. You'll use the `leakdb-curator` program to do all of this. Let's say you have a single file with all of your normalized data `normalized.json`:
 
 ##### Basic Example
