@@ -58,7 +58,7 @@ Similar to the bloom filter, the indexer provides a `--workers-index` (or simply
 
 ### Sort Performance
 
-Sorting is likely to be the longest stage execution-time wise, and is typically the hardest to optimize for performance. However, there are some tweaks we can be applied. The largest impact to performance will be adjusting the `--max-memory` flag, which configures the maximum amount of the index file that is sorted at a time. 
+The largest impact to performance will be adjusting the `--max-memory` flag, which configures the maximum amount of the index file that is sorted at a time.
 
 __Important:__ Note that the `--max-memory` flag does _not_ set the maximum memory usage of the processes, the process needs to store a lot of pointers into the index file so the actual total memory usage of the file will be much higher than the value you specify with this flag. For example, with the default value of 1024, the process will consume about ~14Gb of total RAM at its peak. Increasing this value too much my result in out-of-memory errors if the program attempts to allocate more memory than your hardware can provide. Increasing `--max-memory` will generally improve performance, but the impact may be minimal depending on your particular dataset and hardware.
 
