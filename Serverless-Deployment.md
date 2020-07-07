@@ -1,7 +1,8 @@
 The serverless deployment uses components from both AWS (Amazon) and GCP (Google Cloud), so you'll need accounts with both services. You'll also want to setup the command line clients for both of these services ([aws](https://aws.amazon.com/cli/) and [gcloud](https://cloud.google.com/sdk/gcloud)). Additionally, you'll need your [normalized](https://github.com/moloch--/leakdb/wiki/Normalizing-Data) data sets.
 
 ```
-[client] <--(JSON)--> [AWS API Gateway]<->[AWS Lambda]<->[GCP BigQuery]
+                      |-------- AWS ---------|   |- GCP --|
+[Client] <--(JSON)--> [API Gateway]<->[Lambda]<->[BigQuery]
 ```
 
 ### Bloom Filter
