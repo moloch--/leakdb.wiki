@@ -6,7 +6,7 @@ Next you'll need to decide if you want to setup a traditional server deployment 
 
 ### Server Deployment
 
-The server deployment is the cheapest way to setup LeakDB, but you'll have to compute indexes yourself. The amount of time it takes to compute an index varies depending on the data set and your hardware. LeakDB can sort multiple terabyte data sets on almost any hardware but it could take a _very long time_. Domain indexes in particular can take a very long time to compute due to the high number of collisions. However, you only have to perform the computational price once. That is to say once-per-data-set, if you've already computed an index and want to add additional data you'll need to recompute the entire index, so be sure to collect and normalize all your data before computing the index.
+The server deployment is the cheapest way to setup LeakDB, but you'll have to compute indexes yourself. The amount of time it takes to compute an index varies depending on the data set and your hardware. LeakDB can sort multiple terabyte data sets on almost any hardware but it could take a _very long time_. Domain indexes in particular can take a very long time to compute due to the high number of collisions. However, you only have to pay the computational price once. That is to say once-per-data-set, if you've already computed an index and want to add additional data you'll need to re-sort the entire index (you can save bloom filter results, etc. though), so be sure to collect and normalize all your data before computing the index.
  
 ### Serverless Deployment
 
