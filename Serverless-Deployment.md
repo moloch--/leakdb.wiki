@@ -1,5 +1,9 @@
 The serverless deployment uses components from both AWS (Amazon) and GCP (Google Cloud), so you'll need accounts with both services. You'll also want to setup the command line clients for both of these services ([aws](https://aws.amazon.com/cli/) and [gcloud](https://cloud.google.com/sdk/gcloud)). Additionally, you'll need your [normalized](https://github.com/moloch--/leakdb/wiki/Normalizing-Data) data sets.
 
+```
+[client] <--(JSON)--> [AWS API Gateway]<->[AWS Lambda]<->[GCP BigQuery]
+```
+
 ### Bloom Filter
 
 Next we'll only de-duplicate our data using the LeakDB bloom filter, you do not need to compute indexes for the serverless deployment but removing duplicates will help save on costs since BigQuery charges for storage as well as the amount of data consumed per-query.
